@@ -1,6 +1,6 @@
 /* Subscrbe YouTube Tamzidan Mahdiyin */
 
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap");
 
 * {
   padding: 0;
@@ -11,15 +11,19 @@
 
 body {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   background-image: url("../img/background.jpg");
-  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  overflow-x: hidden;
 }
 
 nav {
   width: 100%;
   height: 10vh;
   position: sticky;
+  top: 0;
+  z-index: 99;
 }
 
 .nav-container {
@@ -30,8 +34,6 @@ nav {
   align-items: center;
 }
 
-/* Subscrbe YouTube Tamzidan Mahdiyin */
-
 .logo {
   color: white;
   font-size: 2rem;
@@ -39,8 +41,8 @@ nav {
 }
 
 .logo span {
-  color: rgb(58, 211, 3);
-  text-shadow: 0 0 10px rgb(58, 211, 3);
+  color: rgb(0, 162, 255);
+  text-shadow: 0 0 10px rgb(0, 162, 255);
 }
 
 .hamburg,
@@ -51,7 +53,7 @@ nav {
   top: 10px;
   color: white;
   display: none;
-  font-size: clamp(2.5rem, 0.5rem + 5vw, 3rem);
+  font-size: clamp(2rem, 0.5rem + 4vw, 2.5rem);
 }
 
 .nav-container .links {
@@ -63,18 +65,14 @@ nav {
   color: white;
   margin: 0 20px;
   text-decoration: none;
-  font-weight: 550;
+  font-weight: 500;
   transition: 0.3s linear;
 }
 
-.nav-container .links a:hover {
-  color: rgb(58, 211, 3);
-  border-bottom: 2px solid rgb(58, 211, 3);
-}
-
-.nav-container .links .active {
-  color: rgb(58, 211, 3);
-  border-bottom: 2px solid rgb(58, 211, 3);
+.nav-container .links a:hover,
+.nav-container .links .active a {
+  color: rgb(0, 162, 255);
+  border-bottom: 2px solid rgb(0, 162, 255);
 }
 
 .dropdown {
@@ -100,12 +98,14 @@ nav {
 }
 
 .dropdown .links a:hover {
-  background-color: rgb(58, 211, 3);
+  background-color: rgb(0, 162, 255);
 }
 
 section {
   width: 100%;
-  height: 90vh;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
 }
 
 .main-container {
@@ -114,39 +114,51 @@ section {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
+  padding: 20px 0;
 }
 
 .main-container .content {
   color: white;
-  width: 40%;
+  width: 45%;
   min-height: 100px;
 }
 
-/* Subscrbe YouTube Tamzidan Mahdiyin */
-
 .content h1 {
-  font-size: clamp(1rem, 1rem + 5vw, 1.8rem);
+  font-size: clamp(1.5rem, 1rem + 3vw, 2.2rem);
 }
 
 .content h1 span {
   font-weight: 700;
-  text-shadow: 0 0 10px rgb(58, 211, 3);
-  color: rgb(58, 211, 3);
+  text-shadow: 0 0 10px rgb(0, 162, 255);
+  color: rgb(0, 162, 255);
 }
 
 .content .typewriter {
-  font-size: clamp(1rem, 1rem + 5vw, 2.5rem);
+  font-size: clamp(1.2rem, 1rem + 3vw, 2.5rem);
   font-weight: 700;
 }
 
 .typewriter span {
-  color: rgb(58, 211, 3);
-  text-shadow: 0 0 10px rgb(58, 211, 3);
+  color: rgb(0, 162, 255);
+  text-shadow: 0 0 10px rgb(0, 162, 255);
 }
 
+/* Perbaikan typo clamp(0, 4rem, ...) */
 .content p {
-  font-size: clamp(0, 4rem, 0.2rem + 9vw, 1rem);
-  margin: 10px 0;
+  font-size: clamp(0.9rem, 0.2rem + 2vw, 1rem);
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.social-links a {
+  text-decoration: none;
 }
 
 .social-links i {
@@ -156,61 +168,67 @@ section {
   width: 3rem;
   height: 3rem;
   background-color: transparent;
-  border: 0.2rem solid rgb(58, 211, 3);
+  border: 0.2rem solid rgb(0, 162, 255);
   border-radius: 50%;
-  color: rgb(58, 211, 3);
-  margin: 0 15px;
-  font-size: 1.5rem;
+  color: rgb(0, 162, 255);
+  font-size: 1.4rem;
   transition: 0.2s linear;
 }
 
 .social-links i:hover {
-  scale: 1.3;
-  filter: drop-shadow(0 0 10px rgb(58, 211, 3));
+  scale: 1.2;
+  filter: drop-shadow(0 0 10px rgb(0, 162, 255));
   color: black;
-  background-color: rgb(58, 211, 3);
-  -webkit-filter: drop-shadow(0 0 10px rgb(58, 211, 3));
+  background-color: rgb(0, 162, 255);
 }
 
-.content button {
+/* Styling tombol untuk tag <a class="btn-chat"> */
+.content .btn {
+  margin-top: 30px;
+}
+
+.content .btn-chat {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
   width: 50%;
+  min-width: 180px;
   height: 6vh;
-  margin: 30px;
-  background-color: rgb(18 171 0);
+  min-height: 45px;
+  background-color: rgb(0, 119, 255);
   color: white;
-  border: none;
-  outline: none;
-  font-size: 120%;
+  text-decoration: none;
+  font-size: 1.1rem;
   font-weight: 700;
   border-radius: 5px;
+  border: 2px solid transparent;
   transition: 0.2s linear;
 }
 
-.content button:hover {
-  scale: 1.1;
-  color: rgb(58, 211, 3);
-  border: 2px solid rgb(58, 211, 3);
+.content .btn-chat:hover {
+  scale: 1.05;
+  color: rgb(0, 162, 255);
+  border: 2px solid rgb(0, 162, 255);
   background-color: transparent;
-  font-weight: 700;
-  box-shadow: 0 0 40px 5px rgb(58, 211, 3);
+  box-shadow: 0 0 30px 2px rgb(0, 162, 255);
 }
 
 .main-container .image {
-  width: 50vh;
-  height: 50vh;
-  border-radius: 100%;
+  width: 45vh;
+  height: 45vh;
+  border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 0 50px rgb(58, 211, 3);
+  box-shadow: 0 0 50px rgb(0, 162, 255);
 }
 
 .main-container .image img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
 .main-container .image:hover {
   animation: animate 1.5s ease-in-out infinite;
-  -webkit-animation: animate 1.5s ease-in-out infinite;
 }
 
 @keyframes animate {
@@ -234,8 +252,9 @@ section {
   }
 
   .main-container {
-    display: flex;
     flex-direction: column-reverse;
+    text-align: center;
+    gap: 25px;
   }
 
   .nav-container .links {
@@ -248,33 +267,37 @@ section {
   }
 
   .main-container .content {
-    width: 80%;
+    width: 85%;
   }
+
+  .social-links {
+    justify-content: center;
+  }
+
   .social-links i {
     width: 2.5rem;
     height: 2.5rem;
-    font-size: 1.5rem;
+    font-size: 1.2rem;
   }
 
+  /* Menjaga bentuk tetap bulat sempurna di tablet/HP */
   .main-container .image {
-    z-index: -1;
-    width: 50%;
-    height: 80%;
+    width: 250px;
+    height: 250px;
   }
 }
 
 @media (max-width: 440px) {
   .main-container .image {
-    width: 60%;
-    height: 30%;
+    width: 200px;
+    height: 200px;
   }
 
   .main-container .content {
-    width: 80%;
+    width: 90%;
   }
 
-  .main-container button {
-    margin-top: 15px;
+  .content .btn-chat {
+    width: 70%;
   }
 }
-/* Subscrbe YouTube Tamzidan Mahdiyin */
