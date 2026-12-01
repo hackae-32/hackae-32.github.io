@@ -17,9 +17,9 @@ function cancel() {
 // 1. ANIMASI MENULIS (TYPEWRITER EFFECT)
 // ==========================================
 const texts = [
-    "Tuan muda",
+    "Tuan Muda",
     "Gabuters",
-    "orang baik"
+    "Orang Baik"
 ];
 
 const speed = 100;
