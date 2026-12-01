@@ -20,9 +20,11 @@
         body {
             width: 100%;
             min-height: 100vh;
+            background-color: #090d16;
             background-image: url("./img/background.jpg");
             background-size: cover;
             background-position: center;
+            background-attachment: fixed;
             overflow-x: hidden;
             position: relative;
         }
@@ -143,7 +145,12 @@
             font-size: 2.5rem;
             color: rgb(0, 119, 255);
             text-shadow: 0 0 10px rgb(0, 119, 255);
-            margin-bottom: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .services-header p {
+            color: #cccccc;
+            font-size: 1rem;
         }
 
         .services-grid {
@@ -154,7 +161,7 @@
 
         .service-card {
             background: rgba(0, 119, 255, 0.1);
-            border: 1px solid rgba(0, 119, 255, 0.2);
+            border: 1px solid rgba(0, 119, 255, 0.25);
             border-radius: 15px;
             padding: 2rem;
             text-align: center;
@@ -163,11 +170,14 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            text-decoration: none;
+            color: inherit;
         }
 
         .service-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 0 20px rgba(0, 119, 255, 0.5);
+            border-color: rgb(0, 119, 255);
         }
 
         .service-icon {
@@ -177,7 +187,7 @@
         }
 
         .service-title {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             color: rgb(0, 119, 255);
             margin-bottom: 1rem;
         }
@@ -190,7 +200,7 @@
 
         .service-price {
             margin-top: 1.5rem;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: rgb(0, 119, 255);
             font-weight: bold;
         }
@@ -256,4 +266,74 @@
                 <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200"><a href="about.html">About</a></div>
                 <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300"><a href="skill.html">Skills</a></div>
                 <div class="link active" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="400"><a href="service.html">Service</a></div>
-                <div class="link" data-aos="fade-up" data-aos-duration="150
+                <div class="link" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500"><a href="contact.html">Contact</a></div>
+            </div>
+        </div>
+        <i class="fa-solid fa-bars hamburg" onclick="hamburg()"></i>
+        <div class="dropdown">
+            <div class="links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="skill.html">Skills</a>
+                <a href="service.html">Service</a>
+                <a href="contact.html">Contact</a>
+                <i class="fa-solid fa-xmark cancel" onclick="cancel()"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="services-container">
+        <div class="services-content">
+            <div class="services-header" data-aos="fade-down" data-aos-duration="1500">
+                <h1>My Services</h1>
+                <p>Klik layanan di bawah untuk langsung konsultasi atau tanya-tanya lewat WhatsApp.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <a href="https://wa.me/6289671830561?text=Halo%20Ketan's,%20saya%20tertarik%20dengan%20layanan%20Web%20Development" target="_blank" rel="noopener noreferrer" class="service-card" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="100">
+                    <div>
+                        <div class="service-icon">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h2 class="service-title">Web Development</h2>
+                        <p class="service-description">Pembuatan website portofolio, landing page, hingga web dinamis berbasis PHP yang responsif dan modern.</p>
+                    </div>
+                    <div class="service-price">Mulai Rp 150K</div>
+                </a>
+
+                <!-- Service 2 -->
+                <a href="https://wa.me/6289671830561?text=Halo%20Ketan's,%20saya%20tertarik%20dengan%20layanan%20UI/UX%20Design" target="_blank" rel="noopener noreferrer" class="service-card" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="300">
+                    <div>
+                        <div class="service-icon">
+                            <i class="fa-solid fa-paintbrush"></i>
+                        </div>
+                        <h2 class="service-title">UI / UX Design</h2>
+                        <p class="service-description">Desain tampilan antarmuka aplikasi dan website yang rapi, kekinian, serta nyaman digunakan di berbagai layar.</p>
+                    </div>
+                    <div class="service-price">Mulai Rp 100K</div>
+                </a>
+
+                <!-- Service 3 -->
+                <a href="https://wa.me/6289671830561?text=Halo%20Ketan's,%20saya%20tertarik%20dengan%20layanan%20Custom%20Digital%20Tools" target="_blank" rel="noopener noreferrer" class="service-card" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500">
+                    <div>
+                        <div class="service-icon">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h2 class="service-title">Custom Mini Apps</h2>
+                        <p class="service-description">Ngoprek aplikasi sederhana, skrip otomatisasi, atau pengelolaan data sesuai kebutuhan eksperimen digitalmu.</p>
+                    </div>
+                    <div class="service-price">Negosiasi</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ offset: 0 });
+    </script>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
