@@ -1,44 +1,66 @@
 <?php
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
-// Terima data JSON
-$data = json_decode(file_get_contents('php://input'), true);
-
-// Validasi input
-if (!isset($data['name']) || !isset($data['email']) || !isset($data['subject']) || !isset($data['message'])) {
-    echo json_encode(['success' => false, 'message' => 'Semua field harus diisi']);
+// Hanya izinkan metode POST
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    echo json_encode(['success' => false, 'message' => 'Metode tidak diizinkan']);
     exit;
 }
 
-// Sanitasi input
-$name = filter_var($data['name'], FILTER_SANITIZE_STRING);
-$email = filter_var($data['email'], FILTER_SANITIZE_EMAIL);
-$subject = filter_var($data['subject'], FILTER_SANITIZE_STRING);
-$message = filter_var($data['message'], FILTER_SANITIZE_STRING);
+// Terima data baik dari JSON (fetch API) maupun form POST biasa
+$rawInput = file_get_contents('php://input');
+$data = json_decode($rawInput, true);
 
-// Validasi email
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    echo json_encode(['success' => false, 'message' => 'Email tidak valid']);
+if (!is_array($data)) {
+    $data = $_POST;
+}
+
+// Ambil dan bersihkan spasi di awal/akhir
+$name    = trim($data['name'] ?? '');
+$email   = trim($data['email'] ?? '');
+$subject = trim($data['subject'] ?? '');
+$message = trim($data['message'] ?? '');
+
+// Validasi input kosong
+if ($name === '' || $email === '' || $subject === '' || $message === '') {
+    echo json_encode(['success' => false, 'message' => 'Semua field wajib diisi']);
     exit;
 }
 
-// Email tujuan (ganti dengan email Anda)
-$to = "tamzidan01@gmail.com"; // Ganti dengan email Anda
+// Validasi format email & cegah Email Header Injection
+$email = filter_var($email, FILTER_SANITIZE_EMAIL);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $email)) {
+    echo json_encode(['success' => false, 'message' => 'Alamat email tidak valid']);
+    exit;
+}
 
-// Persiapkan pesan email
-$email_content = "Nama: $name\n";
-$email_content .= "Email: $email\n";
-$email_content .= "Pesan:\n$message";
+// Sanitasi teks agar aman dari XSS dan Header Injection
+$cleanName    = htmlspecialchars(preg_replace('/[\r\n]/', ' ', $name), ENT_QUOTES, 'UTF-8');
+$cleanSubject = preg_replace('/[\r\n]/', ' ', $subject);
+$cleanMessage = htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
 
-// Header email
-$headers = "From: $email\r\n";
-$headers .= "Reply-To: $email\r\n";
+// Email tujuan
+$to = "hackae72@gmail.com";
+$emailSubject = "[Portofolio Hackae 72] " . $cleanSubject;
+
+// Persiapkan isi pesan email
+$emailContent  = "Pesan baru dari form kontak portofolio:\n\n";
+$emailContent .= "Nama    : $cleanName\n";
+$emailContent .= "Email   : $email\n";
+$emailContent .= "Subjek  : $cleanSubject\n";
+$emailContent .= "Pesan   :\n$cleanMessage\n";
+
+// Header email (gunakan alamat server di From agar tidak masuk spam)
+$headers  = "From: Portofolio Hackae 72 <noreply@hackae72.com>\r\n";
+$headers .= "Reply-To: $cleanName <$email>\r\n";
+$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion();
 
 // Kirim email
-if (mail($to, $subject, $email_content, $headers)) {
-    echo json_encode(['success' => true]);
+if (mail($to, $emailSubject, $emailContent, $headers)) {
+    echo json_encode(['success' => true, 'message' => 'Pesan berhasil dikirim!']);
 } else {
-    echo json_encode(['success' => false, 'message' => 'Gagal mengirim email']);
+    echo json_encode(['success' => false, 'message' => 'Server gagal mengirim email. Pastikan layanan mail aktif.']);
 }
 ?>
