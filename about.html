@@ -471,7 +471,7 @@
         <div class="about-content" id="aboutContent">
             <!-- Bagian header -->
             <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                <h1>About Me</h1>
+                <h1>Tentangku</h1>
             </div>
 
             <!-- Grid untuk gambar dan teks deskripsi -->
@@ -480,30 +480,30 @@
                     <img src="img/profil.png" alt="About Image">
                 </div>
                 <div class="about-text" data-aos="fade-left" data-aos-duration="1500">
-                    <h2>Who Am I?</h2>
+                    <h2>Who I'm?</h2>
                     <p>"Berawal dari gabut, berakhir jadi proyek baru. Saya tipe orang yang gampang penasaran sama cara kerja sesuatu—mulai dari ngulik kode, bikin aplikasi web/mobile iseng, sampai nyobain tools digital terbaru. Buat saya, waktu luang paling pas dipakai buat eksperimen dan mengubah ide random jadi karya yang bisa dipakai."</p>
                     <p>"Ketertarikan ini membawa saya untuk terus mengasah kemampuan di bidang pengembangan web, aplikasi mobile, dan eksplorasi berbagai alat berbasis AI. Saya menikmati seluruh proses kreatifnya—mulai dari merancang konsep mentah, mengatasi error di tengah jalan, hingga melihat produk digital tersebut akhirnya bisa diakses dan digunakan secara nyata."</p>
 
                     <div class="stats">
                         <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="200"
                             onclick="showProjects()">
-                            <h3>1%</h3>
-                            <p>Keahlian</p>
+                            <h3>2</h3>
+                            <p>Hasil</p>
                         </div>
                         <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="400"
                             onclick="showExperience()">
-                            <h3>1%</h3>
+                            <h3>2</h3>
                             <p>Pengalaman</p>
                         </div>
                         <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="600"
                             onclick="showClients()">
-                            <h3>1%</h3>
-                            <p>Alat Bantu</p>
+                            <h3>2</h3>
+                            <p>Skills</p>
                         </div>
                         <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="800"
                             onclick="showAwards()">
-                            <h3>97%</h3>
-                            <p>Coba-Coba</p>
+                            <h3>1</h3>
+                            <p>Pencapaian</p>
                         </div>
                     </div>
                 </div>
@@ -536,10 +536,10 @@
                 const aboutContent = document.getElementById('aboutContent');
                 aboutContent.innerHTML = `
                 <a href="about.html" class="back-button" onclick="restoreInitialContent()">
-                    <i class="fas fa-arrow-left"></i> Back
+                    <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                    <h1>My Projects</h1>
+                    <h1>Karya Saya</h1>
                 </div>
                 <div class="content-grid">
                     ${generateProjectCards()}
@@ -553,10 +553,10 @@
                 const aboutContent = document.getElementById('aboutContent');
                 aboutContent.innerHTML = `
                 <a href="about.html" class="back-button" onclick="restoreInitialContent()">
-                    <i class="fas fa-arrow-left"></i> Back
+                    <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                    <h1>My Experience</h1>
+                    <h1>Pengalaman Saya</h1>
                 </div>
                 <div class="content-grid">
                     ${generateExperienceCards()}
@@ -570,10 +570,10 @@
                 const aboutContent = document.getElementById('aboutContent');
                 aboutContent.innerHTML = `
                 <a href="about.html" class="back-button" onclick="restoreInitialContent()">
-                    <i class="fas fa-arrow-left"></i> Back
+                    <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                    <h1>Client Success Stories</h1>
+                    <h1>keahlian</h1>
                 </div>
                 <div class="content-grid">
                     ${generateClientCards()}
@@ -587,7 +587,7 @@
                 const aboutContent = document.getElementById('aboutContent');
                 aboutContent.innerHTML = `
                 <a href="about.html" class="back-button" onclick="restoreInitialContent()">
-                    <i class="fas fa-arrow-left"></i> Back
+                    <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
                     <h1>Awards & Recognition</h1>
@@ -603,23 +603,17 @@
             function generateProjectCards() {
                 const projects = [
                     {
-                        title: "E-Commerce Platform",
-                        image: "img/profil.png",
-                        description: "A full-stack e-commerce solution with payment integration",
-                        technologies: ["React", "Node.js", "MongoDB"]
+                        title: "Sistem Pendataan",
+                        image: "img/.png",
+                        description: "Sistem Pendataan yang disertai oleh pengingat Hari Ulang Tahun setiap anggota (dalam proses pengembangan)",
+                        technologies: ["Data Diri", "Ulang Tahun", "Sosial Media", "sistem Kas"]
                     },
                     {
                         title: "Portfolio Website",
-                        image: "img/profil.png",
-                        description: "Responsive portfolio website with modern animations",
-                        technologies: ["HTML", "CSS", "JavaScript"]
+                        image: "img/.png",
+                        description: "Portofolio bergaya website yang responsif,
+                        technologies: ["Sosial Media", "Email", "WhatsApp"]
                     },
-                    {
-                        title: "Task Management App",
-                        image: "img/profil.png",
-                        description: "Mobile-first task management application",
-                        technologies: ["Vue.js", "Firebase"]
-                    }
                     // Add more projects as needed
                 ];
 
@@ -645,16 +639,16 @@
             function generateExperienceCards() {
                 const experiences = [
                     {
-                        title: "Senior Web Developer",
-                        company: "Tech Solutions Inc.",
-                        period: "2021 - Present",
-                        description: "Leading frontend development team and implementing modern web solutions"
+                        title: "Sekretaris",
+                        company: "JT MMA",
+                        period: "2025 - 2026",
+                        description: "Mendata administrasi JT pada tahun 2025-2026 selama 1 Tahun"
                     },
                     {
-                        title: "Frontend Developer",
-                        company: "Digital Agency",
-                        period: "2019 - 2021",
-                        description: "Developed responsive websites and web applications"
+                        title: "Developer Gabut",
+                        company: "-",
+                        period: "Sepanjang waktu",
+                        description: "Mengulik hal yang basing dan diminati agar mengetahuinya lebih jauh"
                     }
                     // Add more experiences as needed
                 ];
@@ -675,16 +669,16 @@
             function generateClientCards() {
                 const clients = [
                     {
-                        name: "Ell Udin",
-                        company: "Innovation Corp",
-                        image: "img/zoro.jpg",
-                        testimonial: "Outstanding work on our company website redesign!"
+                        name: "Microsoft word",
+                        company: "Microsoft",
+                        image: "img/.jpg",
+                        testimonial: "Membuat dan merapikan dokumen tipis-tipis"
                     },
                     {
-                        name: "Ell Ucup",
-                        company: "Tech Startup",
-                        image: "img/profil.png",
-                        testimonial: "Delivered our app ahead of schedule with excellent quality"
+                        name: "Microsoft Excel",
+                        company: "Microsoft",
+                        image: "img/.png",
+                        testimonial: "Membuat dan merapikan data untuk dijadikannya siap digunakan"
                     }
                     // Add more clients as needed
                 ];
@@ -707,15 +701,10 @@
             function generateAwardCards() {
                 const awards = [
                     {
-                        title: "Best Web Design",
-                        organization: "Design Awards 2023",
-                        description: "Recognition for exceptional web design and user experience"
+                        title: "Juara 1 Lomba MTQ",
+                        organization: "MI Al-Iman",
+                        description: "Juara Musabaqoh Tilawatil Quran se-kecamatan"
                     },
-                    {
-                        title: "Innovation Award",
-                        organization: "Tech Summit 2022",
-                        description: "Awarded for innovative use of emerging technologies"
-                    }
                     // Add more awards as needed
                 ];
 
@@ -738,14 +727,14 @@
                 const aboutContent = document.getElementById('aboutContent');
                 aboutContent.innerHTML = `
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                    <h1>About Me</h1>
+                    <h1>Tentang saya</h1>
                 </div>
                 <div class="about-grid">
                     <div class="about-image" data-aos="fade-right" data-aos-duration="1500">
                         <img src="img/profil.png" alt="About Image">
                     </div>
                     <div class="about-text" data-aos="fade-left" data-aos-duration="1500">
-                        <h2>Who Am I?</h2>
+                        <h2>Who I'm?</h2>
                         <p>"Berawal dari gabut, berakhir jadi proyek baru. Saya tipe orang yang gampang penasaran sama cara kerja sesuatu—mulai dari ngulik kode, bikin aplikasi web/mobile iseng, sampai nyobain tools digital terbaru. Buat saya, waktu luang paling pas dipakai buat eksperimen dan mengubah ide random jadi karya yang bisa dipakai."</p>
                         <p>"Ketertarikan ini membawa saya untuk terus mengasah kemampuan di bidang pengembangan web, aplikasi mobile, dan eksplorasi berbagai alat berbasis AI. Saya menikmati seluruh proses kreatifnya—mulai dari merancang konsep mentah, mengatasi error di tengah jalan, hingga melihat produk digital tersebut akhirnya bisa diakses dan digunakan secara nyata.""Ketertarikan ini membawa saya untuk terus mengasah kemampuan di bidang pengembangan web, aplikasi mobile, dan eksplorasi berbagai alat berbasis AI. Saya menikmati seluruh proses kreatifnya—mulai dari merancang konsep mentah, mengatasi error di tengah jalan, hingga melihat produk digital tersebut akhirnya bisa diakses dan digunakan secara nyata."</p>
 
