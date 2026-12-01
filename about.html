@@ -1,7 +1,5 @@
-<!-- Subscribe Tamzidan Madiyin di YouTube -->
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
@@ -15,13 +13,8 @@
 
     <!-- CSS internal untuk styling halaman -->
     <style>
-        /* 
-          Import Google Font Poppins
-          Font weight yang diimport: 100, 200, 300, 400, 500, 600 
-        */
         @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600&display=swap");
 
-        /* Reset CSS dan pengaturan default */
         * {
             padding: 0;
             margin: 0;
@@ -29,12 +22,6 @@
             box-sizing: border-box;
         }
 
-        /* 
-          Styling untuk body
-          - Menggunakan background image
-          - Cover seluruh viewport
-          - Mencegah horizontal scroll
-        */
         body {
             width: 100%;
             min-height: 100vh;
@@ -44,23 +31,13 @@
             position: relative;
         }
 
-        /* 
-          Navbar styling
-          - Fixed height 10vh
-          - Posisi relative untuk positioning yang tepat
-          - z-index tinggi agar selalu di atas konten lain
-        */
         nav {
             width: 100%;
             height: 10vh;
-            position: sticky;
             position: relative;
-            /* Ubah dari sticky ke relative */
             z-index: 1000;
-            /* Tambahkan z-index tinggi untuk nav */
         }
 
-        /* Container untuk konten navbar */
         .nav-container {
             width: 100%;
             height: 100%;
@@ -69,11 +46,6 @@
             align-items: center;
         }
 
-        /* 
-          Logo styling
-          - Warna putih dengan ukuran 2rem
-          - Text shadow untuk efek glow pada span 
-        */
         .logo {
             color: white;
             font-size: 2rem;
@@ -85,11 +57,6 @@
             text-shadow: 0 0 10px rgb(58, 211, 3);
         }
 
-        /* 
-          Hamburger dan Cancel button styling
-          - Hanya muncul di mobile view
-          - Posisi absolute di kanan atas
-        */
         .hamburg,
         .cancel {
             cursor: pointer;
@@ -101,25 +68,16 @@
             font-size: clamp(2.5rem, 0.5rem + 5vw, 3rem);
         }
 
-        /* 
-          Navigation links container
-          - Flex layout untuk alignment horizontal
-        */
         .nav-container .links {
             display: flex;
         }
 
-        /* 
-          Individual navigation links
-          - Spacing dan styling untuk tiap link
-          - Hover effect dengan border bottom
-        */
         .nav-container .links a {
             font-size: 1.2rem;
             color: white;
             margin: 0 20px;
             text-decoration: none;
-            font-weight: 550;
+            font-weight: 500;
             transition: 0.3s linear;
         }
 
@@ -128,17 +86,11 @@
             border-bottom: 2px solid rgb(58, 211, 3);
         }
 
-        /* Styling untuk link aktif */
         .nav-container .links .active {
             color: rgb(58, 211, 3);
             border-bottom: 2px solid rgb(58, 211, 3);
         }
 
-        /* 
-          Dropdown menu untuk mobile view
-          - Fixed positioning dengan transform untuk animasi
-          - Backdrop filter untuk efek blur
-        */
         .dropdown {
             z-index: 1000;
             position: fixed;
@@ -187,7 +139,6 @@
             border-radius: 20px;
             padding: 3rem;
             color: white;
-            /* box-shadow: 0 0 30px rgba(58, 211, 3, 0.3); */
         }
 
         .about-header {
@@ -246,6 +197,12 @@
             text-align: center;
             border: 1px solid rgb(58, 211, 3);
             cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            background: rgba(58, 211, 3, 0.2);
         }
 
         .stat-item h3 {
@@ -345,8 +302,6 @@
             border-radius: 10px;
         }
 
-
-
         @media (max-width: 884px) {
             .about-grid {
                 grid-template-columns: 1fr;
@@ -376,35 +331,29 @@
 
             .about-content {
                 width: 95%;
-                /* Memperbesar width untuk layar kecil */
                 padding: 1.5rem;
             }
 
             .about-header h1 {
                 font-size: 1.8rem;
-                /* Mengurangi ukuran judul */
             }
 
             .about-text h2 {
                 font-size: 1.4rem;
-                /* Mengurangi ukuran sub-judul */
             }
 
             .about-text p {
                 font-size: 0.9rem;
-                /* Mengurangi ukuran teks */
                 line-height: 1.4;
             }
 
             .about-image {
                 width: 100%;
                 max-height: 250px;
-                /* Membatasi tinggi gambar */
             }
 
             .stats {
                 grid-template-columns: repeat(2, 1fr);
-                /* Tetap 2 kolom tapi lebih kecil */
                 gap: 0.8rem;
             }
 
@@ -414,15 +363,12 @@
 
             .stat-item h3 {
                 font-size: 1.2rem;
-                /* Mengurangi ukuran angka statistik */
             }
 
             .stat-item p {
                 font-size: 0.8rem;
-                /* Mengurangi ukuran teks statistik */
             }
 
-            /* Menyesuaikan padding untuk link statistik */
             .stat-item a {
                 padding: 0.5rem;
                 display: block;
@@ -509,33 +455,29 @@
                 </div>
             </div>
         </div>
+    </div> <!-- Tag penutup .about-container yang sebelumnya hilang -->
 
-        <!-- Link ke library animasi AOS -->
-        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <!-- Link ke library animasi AOS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
 
-        <!-- JavaScript untuk interaksi dan animasi halaman -->
-        <script>
+    <!-- JavaScript untuk interaksi dan animasi halaman -->
+    <script>
+        AOS.init({ offset: 0 });
 
-            // Inisialisasi library AOS
-            AOS.init({ offset: 0 });
+        function hamburg() {
+            const navbar = document.querySelector(".dropdown");
+            navbar.style.transform = "translateY(0px)";
+        }
 
-            // Fungsi untuk menampilkan menu hamburger
-            function hamburg() {
-                const navbar = document.querySelector(".dropdown")
-                navbar.style.transform = "translateY(0px)"
-            }
+        function cancel() {
+            const navbar = document.querySelector(".dropdown");
+            navbar.style.transform = "translateY(-500px)";
+        }
 
-            // Fungsi untuk menyembunyikan menu hamburger
-            function cancel() {
-                const navbar = document.querySelector(".dropdown")
-                navbar.style.transform = "translateY(-500px)"
-            }
-
-            // Fungsi untuk menampilkan daftar Project
-            function showProjects() {
-                const aboutContent = document.getElementById('aboutContent');
-                aboutContent.innerHTML = `
-                <a href="about.html" class="back-button" onclick="restoreInitialContent()">
+        function showProjects() {
+            const aboutContent = document.getElementById('aboutContent');
+            aboutContent.innerHTML = `
+                <a href="#" class="back-button" onclick="restoreInitialContent(event)">
                     <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
@@ -545,14 +487,13 @@
                     ${generateProjectCards()}
                 </div>
             `;
-                AOS.refresh();
-            }
+            AOS.refresh();
+        }
 
-            // Fungsi untuk menampilkan daftar Experience
-            function showExperience() {
-                const aboutContent = document.getElementById('aboutContent');
-                aboutContent.innerHTML = `
-                <a href="about.html" class="back-button" onclick="restoreInitialContent()">
+        function showExperience() {
+            const aboutContent = document.getElementById('aboutContent');
+            aboutContent.innerHTML = `
+                <a href="#" class="back-button" onclick="restoreInitialContent(event)">
                     <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
@@ -562,62 +503,58 @@
                     ${generateExperienceCards()}
                 </div>
             `;
-                AOS.refresh();
-            }
+            AOS.refresh();
+        }
 
-            // Fungsi untuk menampilkan daftar Clients
-            function showClients() {
-                const aboutContent = document.getElementById('aboutContent');
-                aboutContent.innerHTML = `
-                <a href="about.html" class="back-button" onclick="restoreInitialContent()">
+        function showClients() {
+            const aboutContent = document.getElementById('aboutContent');
+            aboutContent.innerHTML = `
+                <a href="#" class="back-button" onclick="restoreInitialContent(event)">
                     <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                    <h1>keahlian</h1>
+                    <h1>Keahlian</h1>
                 </div>
                 <div class="content-grid">
                     ${generateClientCards()}
                 </div>
             `;
-                AOS.refresh();
-            }
+            AOS.refresh();
+        }
 
-            // Fungsi untuk menampilkan daftar Awards
-            function showAwards() {
-                const aboutContent = document.getElementById('aboutContent');
-                aboutContent.innerHTML = `
-                <a href="about.html" class="back-button" onclick="restoreInitialContent()">
+        function showAwards() {
+            const aboutContent = document.getElementById('aboutContent');
+            aboutContent.innerHTML = `
+                <a href="#" class="back-button" onclick="restoreInitialContent(event)">
                     <i class="fas fa-arrow-left"></i> Kembali
                 </a>
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                    <h1>Awards & Recognition</h1>
+                    <h1>Pencapaian</h1>
                 </div>
                 <div class="content-grid">
                     ${generateAwardCards()}
                 </div>
             `;
-                AOS.refresh();
-            }
+            AOS.refresh();
+        }
 
-            // Fungsi pembantu untuk menghasilkan kartu project
-            function generateProjectCards() {
-                const projects = [
-                    {
-                        title: "Sistem Pendataan",
-                        image: "img/.png",
-                        description: "Sistem Pendataan yang disertai oleh pengingat Hari Ulang Tahun setiap anggota (dalam proses pengembangan)",
-                        technologies: ["Data Diri", "Ulang Tahun", "Sosial Media", "sistem Kas"]
-                    },
-                    {
-                        title: "Portfolio Website",
-                        image: "img/.png",
-                        description: "Portofolio bergaya website yang responsif,
-                        technologies: ["Sosial Media", "Email", "WhatsApp"]
-                    },
-                    // Add more projects as needed
-                ];
+        function generateProjectCards() {
+            const projects = [
+                {
+                    title: "Sistem Pendataan",
+                    image: "img/project1.png", // Sesuaikan nama file gambar di folder img
+                    description: "Sistem Pendataan yang disertai oleh pengingat Hari Ulang Tahun setiap anggota (dalam proses pengembangan)",
+                    technologies: ["Data Diri", "Ulang Tahun", "Sosial Media", "Sistem Kas"]
+                },
+                {
+                    title: "Portfolio Website",
+                    image: "img/project2.png", // Sesuaikan nama file gambar di folder img
+                    description: "Portofolio bergaya website yang responsif",
+                    technologies: ["Sosial Media", "Email", "WhatsApp"]
+                }
+            ];
 
-                return projects.map(project => `
+            return projects.map(project => `
                 <div class="content-card" data-aos="fade-up">
                     <div class="card-image">
                         <img src="${project.image}" alt="${project.title}">
@@ -633,27 +570,25 @@
                     </div>
                 </div>
             `).join('');
-            }
+        }
 
-            // Fungsi pembantu untuk menghasilkan kartu experience
-            function generateExperienceCards() {
-                const experiences = [
-                    {
-                        title: "Sekretaris",
-                        company: "JT MMA",
-                        period: "2025 - 2026",
-                        description: "Mendata administrasi JT pada tahun 2025-2026 selama 1 Tahun"
-                    },
-                    {
-                        title: "Developer Gabut",
-                        company: "-",
-                        period: "Sepanjang waktu",
-                        description: "Mengulik hal yang basing dan diminati agar mengetahuinya lebih jauh"
-                    }
-                    // Add more experiences as needed
-                ];
+        function generateExperienceCards() {
+            const experiences = [
+                {
+                    title: "Sekretaris",
+                    company: "JT MMA",
+                    period: "2025 - 2026",
+                    description: "Mendata administrasi JT pada tahun 2025-2026 selama 1 Tahun"
+                },
+                {
+                    title: "Developer Gabut",
+                    company: "-",
+                    period: "Sepanjang waktu",
+                    description: "Mengulik hal yang asing dan diminati agar mengetahuinya lebih jauh"
+                }
+            ];
 
-                return experiences.map(exp => `
+            return experiences.map(exp => `
                 <div class="content-card" data-aos="fade-up">
                     <div class="card-info">
                         <h3>${exp.title}</h3>
@@ -663,27 +598,25 @@
                     </div>
                 </div>
             `).join('');
-            }
+        }
 
-            // Fungsi pembantu untuk menghasilkan kartu client
-            function generateClientCards() {
-                const clients = [
-                    {
-                        name: "Microsoft word",
-                        company: "Microsoft",
-                        image: "img/.jpg",
-                        testimonial: "Membuat dan merapikan dokumen tipis-tipis"
-                    },
-                    {
-                        name: "Microsoft Excel",
-                        company: "Microsoft",
-                        image: "img/.png",
-                        testimonial: "Membuat dan merapikan data untuk dijadikannya siap digunakan"
-                    }
-                    // Add more clients as needed
-                ];
+        function generateClientCards() {
+            const clients = [
+                {
+                    name: "Microsoft Word",
+                    company: "Microsoft",
+                    image: "img/word.jpg", // Sesuaikan nama file gambar di folder img
+                    testimonial: "Membuat dan merapikan dokumen tipis-tipis"
+                },
+                {
+                    name: "Microsoft Excel",
+                    company: "Microsoft",
+                    image: "img/excel.png", // Sesuaikan nama file gambar di folder img
+                    testimonial: "Membuat dan merapikan data untuk dijadikannya siap digunakan"
+                }
+            ];
 
-                return clients.map(client => `
+            return clients.map(client => `
                 <div class="content-card" data-aos="fade-up">
                     <div class="card-image">
                         <img src="${client.image}" alt="${client.name}">
@@ -695,20 +628,18 @@
                     </div>
                 </div>
             `).join('');
-            }
+        }
 
-            // Fungsi pembantu untuk menghasilkan kartu award
-            function generateAwardCards() {
-                const awards = [
-                    {
-                        title: "Juara 1 Lomba MTQ",
-                        organization: "MI Al-Iman",
-                        description: "Juara Musabaqoh Tilawatil Quran se-kecamatan"
-                    },
-                    // Add more awards as needed
-                ];
+        function generateAwardCards() {
+            const awards = [
+                {
+                    title: "Juara 1 Lomba MTQ",
+                    organization: "MI Al-Iman",
+                    description: "Juara Musabaqoh Tilawatil Quran se-kecamatan"
+                }
+            ];
 
-                return awards.map(award => `
+            return awards.map(award => `
                 <div class="content-card" data-aos="fade-up">
                     <div class="card-info">
                         <div class="award-icon">
@@ -720,14 +651,14 @@
                     </div>
                 </div>
             `).join('');
-            }
+        }
 
-            // Fungsi untuk mengembalikan konten awal
-            function restoreInitialContent() {
-                const aboutContent = document.getElementById('aboutContent');
-                aboutContent.innerHTML = `
+        function restoreInitialContent(event) {
+            if (event) event.preventDefault();
+            const aboutContent = document.getElementById('aboutContent');
+            aboutContent.innerHTML = `
                 <div class="about-header" data-aos="fade-down" data-aos-duration="1500">
-                    <h1>Tentang saya</h1>
+                    <h1>Tentangku</h1>
                 </div>
                 <div class="about-grid">
                     <div class="about-image" data-aos="fade-right" data-aos-duration="1500">
@@ -736,35 +667,32 @@
                     <div class="about-text" data-aos="fade-left" data-aos-duration="1500">
                         <h2>Who I'm?</h2>
                         <p>"Berawal dari gabut, berakhir jadi proyek baru. Saya tipe orang yang gampang penasaran sama cara kerja sesuatu—mulai dari ngulik kode, bikin aplikasi web/mobile iseng, sampai nyobain tools digital terbaru. Buat saya, waktu luang paling pas dipakai buat eksperimen dan mengubah ide random jadi karya yang bisa dipakai."</p>
-                        <p>"Ketertarikan ini membawa saya untuk terus mengasah kemampuan di bidang pengembangan web, aplikasi mobile, dan eksplorasi berbagai alat berbasis AI. Saya menikmati seluruh proses kreatifnya—mulai dari merancang konsep mentah, mengatasi error di tengah jalan, hingga melihat produk digital tersebut akhirnya bisa diakses dan digunakan secara nyata.""Ketertarikan ini membawa saya untuk terus mengasah kemampuan di bidang pengembangan web, aplikasi mobile, dan eksplorasi berbagai alat berbasis AI. Saya menikmati seluruh proses kreatifnya—mulai dari merancang konsep mentah, mengatasi error di tengah jalan, hingga melihat produk digital tersebut akhirnya bisa diakses dan digunakan secara nyata."</p>
+                        <p>"Ketertarikan ini membawa saya untuk terus mengasah kemampuan di bidang pengembangan web, aplikasi mobile, dan eksplorasi berbagai alat berbasis AI. Saya menikmati seluruh proses kreatifnya—mulai dari merancang konsep mentah, mengatasi error di tengah jalan, hingga melihat produk digital tersebut akhirnya bisa diakses dan digunakan secara nyata."</p>
 
                         <div class="stats">
                             <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="200" onclick="showProjects()">
-                                <h3>50+</h3>
-                                <p>Projects Completed</p>
+                                <h3>2</h3>
+                                <p>Hasil</p>
                             </div>
                             <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="400" onclick="showExperience()">
-                                <h3>3+</h3>
-                                <p>Years Experience</p>
+                                <h3>2</h3>
+                                <p>Pengalaman</p>
                             </div>
                             <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="600" onclick="showClients()">
-                                <h3>20+</h3>
-                                <p>Happy Clients</p>
+                                <h3>2</h3>
+                                <p>Skills</p>
                             </div>
                             <div class="stat-item" data-aos="zoom-in" data-aos-duration="1500" data-aos-delay="800" onclick="showAwards()">
-                                <h3>15+</h3>
-                                <p>Awards Won</p>
+                                <h3>1</h3>
+                                <p>Pencapaian</p>
                             </div>
                         </div>
                     </div>
                 </div>
             `;
-                AOS.refresh();
-            }
-
-        </script>
+            AOS.refresh();
+        }
+    </script>
 </body>
 
 </html>
-
-<!-- Subscribe Tamzidan Madiyin di YouTube -->
